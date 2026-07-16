@@ -41,7 +41,8 @@ function App() {
 
     try {
       setLoading(true)
-      const res = await fetch('http://localhost:5176/api/verify', {
+      const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5176'
+      const res = await fetch(`${apiUrl}/api/verify`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name: studentName.trim(), enrollment: enrollment.trim(), email: email.trim() })
